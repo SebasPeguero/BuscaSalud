@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\BuscaSalud.Core.Application\BuscaSalud.Core.Application.csproj" />
+    <ProjectReference Include="..\..\Core\BuscaSalud.Core.Domain\BuscaSalud.Core.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

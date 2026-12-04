@@ -1,0 +1,32 @@
+name: Validar, Compilar y Probar PR hacia Main
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Validar que el origen sea development
+      if: github.head_ref != 'development'
+      run: |
+        echo "ERROR CRITICO: Los PRs hacia 'main' SOLO pueden venir de la rama 'development'."
+        exit 1
+
+    - name: Checkout del código
+      uses: actions/checkout@v4
+
+    - name: Configurar .NET 9
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Restaurar dependencias
+      run: dotnet restore BuscaSalud.sln
+
+    - name: Compilar solución (Release)
+      run: dotnet build BuscaSalud.sln --no-restore --configuration Release
+
+    - name: Ejecutar pruebas (Release)
+      run: dotnet test BuscaSalud.sln --no-build --configuration Release --verbosity normal

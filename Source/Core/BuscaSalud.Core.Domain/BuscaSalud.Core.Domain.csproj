@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Núcleo puro de Dominio: CERO referencias a librerías externas o infraestructura -->
+</Project>
